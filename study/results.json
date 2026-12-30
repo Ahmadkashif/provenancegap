@@ -1,0 +1,92 @@
+{
+ "labels": {
+  "texts": 50,
+  "holders": 192,
+  "names": {
+   "provenancegap": {
+    "precision": 0.927,
+    "recall": 0.932,
+    "f1": 0.93
+   },
+   "simple split": {
+    "precision": 0.712,
+    "recall": 0.839,
+    "f1": 0.77
+   }
+  },
+  "names_and_years": {
+   "provenancegap": {
+    "precision": 0.927,
+    "recall": 0.932,
+    "f1": 0.93
+   },
+   "simple split": {
+    "precision": 0.699,
+    "recall": 0.823,
+    "f1": 0.756
+   }
+  },
+  "war_gap": {
+   "provenancegap": {
+    "flagged": 41,
+    "true": 40,
+    "found": 40,
+    "false_alarms": 1,
+    "agree": 49,
+    "of": 50
+   },
+   "year search": {
+    "flagged": 38,
+    "true": 40,
+    "found": 33,
+    "false_alarms": 5,
+    "agree": 38,
+    "of": 50
+   },
+   "same_years": 49
+  },
+  "after_1970": {
+   "provenancegap": {
+    "flagged": 6,
+    "true": 6,
+    "found": 6,
+    "false_alarms": 0,
+    "agree": 50,
+    "of": 50
+   },
+   "year search": {
+    "flagged": 3,
+    "true": 6,
+    "found": 3,
+    "false_alarms": 0,
+    "agree": 47,
+    "of": 50
+   }
+  }
+ },
+ "planted": {
+  "war_gap": {
+   "texts": 22,
+   "found": 21,
+   "false_alarms_before_edit": 1,
+   "year_search_found": 15,
+   "year_search_false_alarms": 15
+  },
+  "after_1970": {
+   "texts": 6,
+   "found": 6,
+   "false_alarms_before_edit": 0,
+   "year_search_found": 2,
+   "year_search_false_alarms": 0
+  }
+ },
+ "collection": {
+  "works": 36185,
+  "texts": 11167,
+  "war years": 15741,
+  "war years, look first": 2010,
+  "after 1970": 315,
+  "seizure": 22,
+  "any, look first": 2324
+ }
+}

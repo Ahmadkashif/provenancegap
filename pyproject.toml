@@ -1,0 +1,19 @@
+[project]
+name = "provenancegap"
+version = "0.1.0"
+description = "Turns an artwork's ownership text into a dated chain and marks what a person should check."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = []
+
+[project.scripts]
+provenancegap = "provenancegap.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
