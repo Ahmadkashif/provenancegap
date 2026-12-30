@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>provenancegap: who held it, and when</title>
+<style>
+:root{--wall:#4a1626;--pale:#f3dfe0;--card:#fff;--ink:#241318;--soft:#6d565c;--held:#7d8f69;--gap:#c8452d;--line:#e4d8d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall);color:var(--pale);font:17px/1.55 Optima,Candara,"Noto Sans","Segoe UI",sans-serif}
+.in{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 30px}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;font-weight:500;margin:0 0 16px;max-width:14em}
+header p{max-width:36em;margin:0 0 12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem;margin-top:22px}
+.key i{display:inline-block;width:26px;height:12px;margin-right:8px;vertical-align:baseline}
+.held{background:var(--held)}
+.dash{border-top:2px dashed #ff9c86;height:0!important;vertical-align:middle!important}
+.miss{background:repeating-linear-gradient(45deg,var(--gap) 0 4px,#fff 4px 7px)}
+article{background:var(--card);color:var(--ink);padding:24px 26px 20px;margin:0 0 26px}
+article h2{font-size:1.35rem;font-weight:600;margin:0;line-height:1.25}
+.by{color:var(--soft);margin:2px 0 16px;font-size:.95rem}
+.bar{position:relative;height:30px;background:#f2eded;margin:0}
+.bar span{position:absolute;top:0;bottom:0}
+.ax{position:relative;height:22px;font-size:.8rem;color:var(--soft);margin-bottom:12px}
+.ax b{position:absolute;transform:translateX(-50%);font-weight:400}
+.ax b:first-child{transform:none}.ax b:last-child{transform:translateX(-100%)}
+.flag{margin:0 0 6px;padding-left:16px;position:relative}
+.flag::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.flag.first::before{background:var(--gap)}
+ol{list-style:none;margin:14px 0 0;padding:0;font-size:.95rem}
+li{padding:6px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+li.cut{border-top:2px dashed var(--gap)}
+li span{color:var(--soft)}
+li em{font-style:normal;color:var(--soft);white-space:nowrap}
+details{margin-top:12px;font-size:.92rem;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink)}
+section{padding:26px 0 10px}
+section h2{font-weight:500;font-size:1.7rem;margin:0 0 10px}
+section p{max-width:38em}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 8px;text-align:right;border-top:1px solid #7b4454;font-weight:400}
+th{border:0;font-size:.9rem;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+footer{padding:24px 0 50px;font-size:.92rem}
+a{color:inherit}
+</style>
+</head>
+<body><div class="in">
+<header>
+<h1>Who held it, and when does the record go quiet?</h1>
+<p>Museums publish the past owners of a work as a paragraph of text. provenancegap reads that paragraph into a dated chain and marks the years with no known holder, above all 1933 to 1945.</p>
+<p>A missing year does not mean that a work was stolen. It means that someone should look.</p>
+<div class="key"><span><i class="held"></i>holder known</span><span><i class="miss"></i>no dated holder, 1933 to 1945</span><span><i class="dash"></i>link between two holders not known</span></div>
+</header>
+<main id="works"></main>
+<section><h2>How well does it read?</h2><p id="how"></p>
+<div class="wrap"><table><thead><tr><th></th><th>provenancegap</th><th>Simple method</th></tr></thead><tbody id="tab"></tbody></table></div></section>
+<section><h2>Across the whole collection</h2><p id="all"></p></section>
+<footer>Texts: Art Institute of Chicago, public data, CC0. The museum has not reviewed this page. Rules only, no language model. Not legal advice.</footer>
+</div>
+<script>
+const D=__DATA__,$=i=>document.getElementById(i),n=x=>x.toLocaleString("en");
+const add=(p,t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.append(e);return e};
+const A=1880,B=2026,at=y=>Math.max(0,Math.min(100,(y-A)/(B-A)*100));
+for(const w of D.works){const a=add($("works"),"article");add(a,"h2","",w.title);add(a,"p","by",[w.by,w.date].filter(Boolean).join(", "));
+ const bar=add(a,"div","bar");bar.setAttribute("role","img");bar.setAttribute("aria-label","Known: "+(w.known.map(k=>k[0]+" to "+(k[1]==9999?"today":k[1])).join(", ")||"nothing dated")+(w.gap.length?". Missing in the war years: "+w.gap.join(", "):""));
+ const put=(f,t,c)=>{const e=add(bar,"span",c);e.style.left=at(f)+"%";e.style.width=Math.max(at(t)-at(f),.5)+"%"};
+ for(const [f,t] of w.known)if(t>=A)put(f,t==9999?B:t+1,"held");
+ let s=null;w.gap.forEach((y,i)=>{if(s==null)s=y;if(w.gap[i+1]!==y+1){put(s,y+1,"miss");s=null}});
+ const ax=add(a,"div","ax");for(const y of [1880,1933,1970,2026]){const b=add(ax,"b","",y==2026?"now":y);b.style.left=at(y)+"%"}
+ if(!w.flags.length)add(a,"p","flag","Nothing marked.");for(const f of w.flags)add(a,"p","flag "+f.level,f.says);
+ const o=add(a,"ol");w.chain.forEach((h,i)=>{const l=add(o,"li",i&&!h.direct?"cut":"");const d=add(l,"div","",h.name+(h.unsure?" (unsure)":""));if(h.places.length)add(d,"span","",", "+h.places.join(", "));add(l,"em","",h.dates.join(", ")||"no date")});
+ const t=add(a,"details");add(t,"summary","","The museum's text");add(t,"p","",w.text);const k=add(t,"a","","See the work at the museum");k.href="https://www.artic.edu/artworks/"+w.id}
+const L=D.study.labels,g=L.war_gap,P=D.study.planted,C=D.study.collection;
+$("how").textContent=`Checked against ${L.texts} texts with ${L.holders} holders, kept apart while the rules were written and labelled one by one before the first run, by the AI coding assistant that also wrote the rules. The simple method cuts at each full stop and semicolon, and searches for years.`;
+for(const r of [["Holders found with the right name and year (F1)",L.names_and_years.provenancegap.f1.toFixed(2),L.names_and_years["simple split"].f1.toFixed(2)],["Right about missing war years",`${g.provenancegap.agree} of ${g.provenancegap.of}`,`${g["year search"].agree} of ${g["year search"].of}`],["Gaps planted in real texts, found",`${P.war_gap.found} of ${P.war_gap.texts}`,`${P.war_gap.year_search_found} of ${P.war_gap.texts}`],["False alarms on the same texts before planting",P.war_gap.false_alarms_before_edit,P.war_gap.year_search_false_alarms]]){const t=$("tab").insertRow();r.forEach(x=>t.insertCell().textContent=x)}
+$("all").textContent=`Of ${n(C.works)} works with an ownership text, ${n(C["war years"])} lack a dated holder for some of 1933 to 1945. That is far too many to be a warning by itself. ${n(C["war years, look first"])} of them also place an earlier holder in continental Europe, so a person can start there.`;
+</script>
+</body></html>
